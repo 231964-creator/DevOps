@@ -1,0 +1,28 @@
+.container {
+  max-width: 720px;
+  margin: 40px auto;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: #fff;
+}
+
+button:hover {
+  background: #125ea8;
+}
+
+.response {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 6px;
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
