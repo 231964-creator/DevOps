@@ -2,7 +2,7 @@
 
 ## Software architecture
 The fraud-detection model from our study is exposed through a three-part application. An **Angular 22**
-single-page frontend runs in the browser. It sends REST/JSON requests to a **Flask 3.1.3** backend.
+single-page frontend runs in the browser. It has an input form with every feature in the dataset (Time, V1–V28, Amount), buttons that fill in real legitimate or fraud transactions from the test split, and an import for a pasted CSV row. It sends REST/JSON requests to a **Flask 3.1.3** backend.
 The backend loads the trained **Random Forest (100 trees) trained on SMOTE-balanced data**, together
 with the `StandardScaler` fitted on the training `Amount` values. It returns a fraud label and a
 probability for each transaction. The training pipeline from the notebook is kept as a script

@@ -79,14 +79,24 @@ ng serve                           # UI on http://localhost:4200
 ### 2. With Docker Compose
 
 ```powershell
-cd fraud-detection
+cd fraud-detection          # NOT the repo root
+docker compose down         # (stops this app if already running)
 docker compose up --build          # or: docker compose up -d --build
 docker compose ps
 docker compose down
 ```
-Open http://localhost:4200, click **Load fraud sample**, then **Check for fraud**.
+Open http://localhost:4200. The page has a form with every field from `creditcard.csv`:
+**Amount**, **Time** and **V1–V28**. You can:
+- click **Fill legitimate example** or **Fill fraud example** to load a real transaction from the test set,
+- open **Paste a row from creditcard.csv** and paste a line from the dataset (with Class, the page also shows whether the model was right), or
+- type the values in yourself.
 
-Stop the Hello app from Lab 13 first, because both use ports 4200 and 5000.
+Then click **2. Check transaction**. The page shows Fraud or Legitimate, the fraud probability, and a history of recent checks.
+
+> **Run this from the `fraud-detection` folder.** The `docker compose up` in the repo root starts
+> the Lab 13 *Hello* demo instead, which shows only a heading and one button.
+
+Stop the Hello app from Lab 13 first (`docker compose down` in the repo root), because both use ports 4200 and 5000.
 
 ### 3. Re-train the model (optional)
 
@@ -107,7 +117,7 @@ cd frontend; ng test --watch=false
 
 This workflow runs on pushes to `main` and on pull requests to `main` that change `fraud-detection/**`:
 1. **Flask API**: flake8 syntax/style check and 9 pytest tests. The tests train a small model on synthetic data and test every endpoint, input validation and CORS.
-2. **Angular**: `npm ci`, a production build, and 4 unit tests (one uses a mocked HTTP API).
+2. **Angular**: `npm ci`, a production build, and 6 unit tests (form fields, sample fill, CSV-row import, validation, and a mocked call to the API).
 3. **Docker**: `docker compose build` and `docker compose up --wait`. It then calls `/api/health` and
    `/api/predict` with a fraud sample (it must return `Fraud`), checks that the UI serves, and runs `docker compose down`.
 
