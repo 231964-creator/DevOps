@@ -1,0 +1,22 @@
+{
+  "model": "Random Forest (SMOTE)",
+  "n_estimators": 100,
+  "train_rows": 227845,
+  "train_rows_after_smote": 454902,
+  "test_rows": 56962,
+  "test_fraud_cases": 98,
+  "accuracy": 0.9994,
+  "precision": 0.8265,
+  "recall": 0.8265,
+  "f1": 0.8265,
+  "roc_auc": 0.9692,
+  "pr_auc": 0.8706,
+  "confusion_matrix": {
+    "tn": 56847,
+    "fp": 17,
+    "fn": 17,
+    "tp": 81
+  },
+  "dataset": "creditcard.csv",
+  "trained_at": "2026-12-07T08:50:27+00:00"
+}
