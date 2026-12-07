@@ -1,0 +1,56 @@
+<main class="container">
+  <h1>Credit Card Fraud Detection</h1>
+  <p class="subtitle">Angular frontend · Flask API · Random Forest + SMOTE model</p>
+
+  <section class="card">
+    <h2>Backend</h2>
+    @switch (backendStatus()) {
+      @case ('checking') { <p class="status">Checking the Flask API…</p> }
+      @case ('online') { <p class="status ok">Connected. Model loaded.</p> }
+      @case ('no-model') { <p class="status warn">Connected, but no model is loaded. Train it first (see README).</p> }
+      @case ('offline') { <p class="status bad">Unable to connect to the Flask backend at localhost:5000.</p> }
+    }
+    <button class="secondary" (click)="refresh()">Re-check</button>
+  </section>
+
+  @if (modelInfo(); as info) {
+    <section class="card">
+      <h2>Model: {{ info.model }}</h2>
+      <p class="muted">Evaluated on {{ info.metrics.test_rows | number }} untouched test transactions
+        ({{ info.metrics.test_fraud_cases }} fraud) · dataset: {{ info.metrics.dataset }}</p>
+      <table class="metrics">
+        <tr><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th></tr>
+        <tr>
+          <td>{{ info.metrics.precision | number: '1.3-3' }}</td>
+          <td>{{ info.metrics.recall | number: '1.3-3' }}</td>
+          <td>{{ info.metrics.f1 | number: '1.3-3' }}</td>
+          <td>{{ info.metrics.roc_auc | number: '1.3-3' }}</td>
+          <td>{{ info.metrics.pr_auc | number: '1.3-3' }}</td>
+        </tr>
+      </table>
+    </section>
+  }
+
+  <section class="card">
+    <h2>Check a transaction</h2>
+    <p class="muted">Paste a transaction with Time, V1–V28 and Amount, or load a sample from the test set.</p>
+    <div class="row">
+      <button class="secondary" (click)="loadSample('legitimate')" [disabled]="!samples()">Load legitimate sample</button>
+      <button class="secondary" (click)="loadSample('fraud')" [disabled]="!samples()">Load fraud sample</button>
+    </div>
+    <textarea [(ngModel)]="transactionJson" rows="10" placeholder='{"Time": 0, "V1": -1.35, ..., "Amount": 149.62}'></textarea>
+    <button (click)="check()" [disabled]="loading() || !transactionJson">
+      {{ loading() ? 'Checking…' : 'Check for fraud' }}
+    </button>
+
+    @if (error()) {
+      <p class="status bad">{{ error() }}</p>
+    }
+    @if (prediction(); as p) {
+      <div class="result" [class.fraud]="p.label === 'Fraud'">
+        <h3>{{ p.label }}</h3>
+        <p>Fraud probability: {{ p.fraud_probability | percent: '1.1-1' }}</p>
+      </div>
+    }
+  </section>
+</main>

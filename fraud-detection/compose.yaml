@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    container_name: fraud-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MODEL_DIR: /app/models
+      CORS_ORIGINS: http://localhost:4200
+    volumes:
+      # Trained model files stay on the host (not in Git, not baked into the image)
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    container_name: fraud-frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # One-off training job: docker compose --profile train run --rm trainer
+  trainer:
+    build: ./backend
+    profiles: ["train"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models
+    command: ["python", "train.py", "--data", "/app/data/creditcard.csv", "--out", "/app/models"]

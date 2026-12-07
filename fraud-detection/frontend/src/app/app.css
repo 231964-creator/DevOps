@@ -1,0 +1,17 @@
+.container { max-width: 820px; margin: 32px auto; padding: 0 16px; font-family: Arial, Helvetica, sans-serif; color: #1f2933; }
+h1 { margin-bottom: 4px; }
+.subtitle, .muted { color: #616e7c; }
+.card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 16px 20px; margin-top: 20px; }
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+.row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+button { padding: 9px 18px; font-size: 15px; cursor: pointer; border: none; border-radius: 6px; background: #1976d2; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: #e4ecf5; color: #1f2933; }
+textarea { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 13px; padding: 8px; margin-bottom: 10px; }
+.metrics { width: 100%; border-collapse: collapse; text-align: center; }
+.metrics th, .metrics td { border: 1px solid #d9e2ec; padding: 6px; }
+.metrics th { background: #f5f7fa; }
+.status.ok { color: #2e7d32; } .status.warn { color: #b26a00; } .status.bad { color: #c62828; }
+.result { margin-top: 16px; padding: 14px; border-radius: 6px; background: #e8f5e9; border: 1px solid #a5d6a7; text-align: center; }
+.result.fraud { background: #ffebee; border-color: #ef9a9a; }
+.result h3 { margin: 0 0 4px; }

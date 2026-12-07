@@ -1,5 +1,9 @@
 # DevOps – Lab 13: Angular + Flask + Docker + GitHub Actions
 
+> **Lab exercise (semester project):** the Credit Card Fraud Detection app is in
+> [`fraud-detection/`](fraud-detection/README.md). Its research-paper deployment subsection is in
+> [`fraud-detection/docs/DEPLOYMENT.md`](fraud-detection/docs/DEPLOYMENT.md).
+
 Full-stack "Hello" application from the Lab 13 manual: an Angular 22 frontend calls a
 Flask 3.1.3 REST API, both are containerized with Docker, run together with Docker
 Compose, and are built automatically by a GitHub Actions CI workflow.

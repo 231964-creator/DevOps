@@ -15,3 +15,12 @@ frontend/.angular/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Fraud detection project: the 150 MB dataset stays out of Git
+# (the small trained model in fraud-detection/models/ is committed)
+fraud-detection/data/*
+!fraud-detection/data/.gitkeep
+.pytest_cache/
+fraud-detection/frontend/node_modules/
+fraud-detection/frontend/dist/
+fraud-detection/frontend/.angular/
