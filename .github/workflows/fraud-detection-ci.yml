@@ -91,7 +91,7 @@ jobs:
           SAMPLE=$(curl -sf http://localhost:5000/api/samples | python3 -c "import sys, json; print(json.dumps({'transaction': json.load(sys.stdin)['fraud'][0]}))")
           curl -sf -X POST -H 'Content-Type: application/json' -d "$SAMPLE" http://localhost:5000/api/predict | tee prediction.json
           grep -q '"label":"Fraud"' prediction.json
-          curl -sf http://localhost:4200 | grep -q '<app-root'
+          curl -sf --retry 10 --retry-all-errors --retry-delay 3 http://localhost:4200 | grep -q '<app-root'
 
       - name: Show container status
         if: always()

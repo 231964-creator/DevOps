@@ -24,6 +24,12 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    healthcheck:
+      # The Angular dev server needs some seconds to compile before it answers
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4200"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
   # One-off training job: docker compose --profile train run --rm trainer
   trainer:

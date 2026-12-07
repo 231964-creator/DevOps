@@ -21,7 +21,7 @@ All Python packages are pinned in `requirements.txt`, and npm packages are locke
 - `.dockerignore` files leave the dataset, models, virtual environments, `node_modules` and Git
   metadata out of the build context.
 - `compose.yaml` starts both services and mounts `models/` read-only into the backend. It uses a
-  health check, so the frontend starts only after the API answers. An optional `trainer` profile
+  health check on both services: the frontend starts only after the API answers, and `--wait` blocks until the UI has compiled. An optional `trainer` profile
   re-trains the model inside the same image.
 
 ## Repository
@@ -38,7 +38,7 @@ checks a known fraud sample is classified as fraud.
 | Evidence | Result |
 |---|---|
 | Training on the full dataset (284,807 rows) | Precision 0.8265, Recall 0.8265, F1 0.8265, ROC-AUC 0.9692, PR-AUC 0.8706 (identical to the notebook) |
-| `docker compose ps` | `fraud-backend` Up (healthy) on 5000, `fraud-frontend` Up on 4200 (`docs/compose-ps.txt`) |
+| `docker compose ps` | `fraud-backend` Up (healthy) on 5000, `fraud-frontend` Up (healthy) on 4200 (`docs/compose-ps.txt`) |
 | UI → API request | Fraud sample classified as Fraud (p = 0.99), legitimate sample as Legitimate (p = 0.00) (`docs/screenshots/`) |
 | GitHub Actions | See the Actions tab: all three jobs green |
 
@@ -48,6 +48,7 @@ checks a known fraud sample is classified as fraud.
 | The notebook first fitted `StandardScaler` on all data before splitting, which leaks test-set statistics. | The script fits the scaler on the training split only (the same fix as the team's `improvements` branch). The metrics were unchanged to 4 decimals. |
 | The Angular dev server in Docker (`--host 0.0.0.0`) rejected `Host: localhost:4200`. | Added `allowedHosts` to the `serve` options in `angular.json`. |
 | Flask's JSON output sorted the feature keys alphabetically (`V1, V10, V11…`). | Set `app.json.sort_keys = False`. |
+| The first CI run failed: the smoke test called the UI before the Angular dev server had finished compiling. | Added a health check to the frontend service so that `docker compose up --wait` waits for it, and added retries to the curl call. |
 | Docker Hub rate limit (HTTP 429) when pulling `node:26-alpine`. | Retried after a short wait. |
 
 ## What this workflow does not show
